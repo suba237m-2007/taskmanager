@@ -16,7 +16,8 @@ app.use(express.json());
 
 const corsOption = {
     origin: [
-        "http://localhost:3000"
+        "http://localhost:3000",
+        "https://taskmanager-frontend-gau6.onrender.com"
     ],
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"]
@@ -147,7 +148,6 @@ app.patch("/tasks/:id", async (req, res) => {
 });
 
 // 14. Get Tasks by Status
-// Example: /tasksbyStatus?status=Pending
 app.get("/tasksbyStatus", async (req, res) => {
     try {
         const status = req.query.status;
@@ -167,7 +167,6 @@ app.get("/tasksbyStatus", async (req, res) => {
 });
 
 // 15. Get Tasks by Priority
-// Example: /tasksbyPriority?priority=High
 app.get("/tasksbyPriority", async (req, res) => {
     try {
         const priority = req.query.priority;
@@ -187,8 +186,6 @@ app.get("/tasksbyPriority", async (req, res) => {
 });
 
 // 16. Sort Tasks
-// Example: /tasksSort?sort=latest
-// Example: /tasksSort?sort=oldest
 app.get("/tasksSort", async (req, res) => {
     try {
         let tasks;
@@ -220,7 +217,6 @@ app.get("/tasksStats", async (req, res) => {
 });
 
 // 18. Limit Tasks
-// Example: /tasksLimit?limit=5
 app.get("/tasksLimit", async (req, res) => {
     try {
         const limit = Number(req.query.limit) || 5;
